@@ -1,0 +1,58 @@
+#+TITLE: Ciencia de Datos y sus Metodologías
+
+* 1. Objetivo
+Desarrollar e implementar una solución a un problema de Ciencia de Datos, aplicando los conocimientos, metodologías y herramientas abordados durante el semestre, incorporando los principios y etapas de MLOps (Machine Learning Operations), con especial énfasis en la reproducibilidad, automatización, documentación y despliegue.
+
+* 2. Descripción de la actividad
+El estudiante deberá desarrollar un proyecto que atienda un problema de Ciencia de Datos en un contexto real o simulado. Podrá retomar, ampliar o mejorar alguno de los proyectos desarrollados durante el semestre, o bien plantear un nuevo problema.
+
+El proyecto deberá integrar las diferentes etapas del ciclo de vida de una solución de aprendizaje automático, desde la definición del problema hasta el despliegue del modelo, considerando los mecanismos necesarios para su monitoreo y mantenimiento.
+
+No será suficiente presentar una libreta de Jupyter Notebook con el entrenamiento y evaluación de un modelo. Se deberá demostrar la capacidad de transformar un desarrollo experimental en una solución reproducible, organizada y susceptible de ser utilizada por terceros.
+
+* 3. Requerimientos del proyecto
+** 3.1. Repositorio en GitHub
+El código fuente del proyecto deberá estar disponible en un repositorio de [[https://github.com/][GitHub]], al cual deberá tener acceso el docente para su evaluación.
+
+El repositorio deberá incluir, como mínimo:
+
+- Código fuente del proyecto.
+- Scripts o mecanismos para la obtención y procesamiento de los datos.
+- Código para el entrenamiento y evaluación del modelo.
+- Archivos de configuración y dependencias.
+- Archivos necesarios para la contenerización del proyecto.
+- Modelo entrenado o mecanismo para generarlo.
+- Archivo README.md con la descripción del proyecto e instrucciones de instalación, configuración y ejecución.
+- Historial de cambios mediante el control de versiones de Git.
+- Enlace a la publicación realizada en Medium.
+
+Se deberá evitar la publicación de credenciales, información confidencial o datos personales.
+
+** 3.2. Contenerización mediante Docker
+El proyecto deberá estar contenerizado utilizando Docker, con la finalidad de garantizar su portabilidad y reproducibilidad en diferentes entornos de ejecución.
+
+Se deberá incluir un archivo Dockerfile y, en caso de que la solución requiera múltiples servicios, un archivo compose.yaml o docker-compose.yml.
+
+Las instrucciones proporcionadas deberán permitir que un tercero pueda clonar el repositorio, construir las imágenes y ejecutar el proyecto sin necesidad de realizar modificaciones sustanciales al código fuente.
+
+La reproducibilidad del proyecto será uno de los principales criterios de evaluación.
+
+* 4. Aplicación de las etapas de MLOps
+El estudiante deberá demostrar explícitamente la aplicación de las etapas del ciclo de vida de MLOps.
+
+* 5. Publicación del proyecto en Medium
+El estudiante deberá elaborar y publicar un artículo técnico en la plataforma [[https://medium.com/][Medium]], en el que describa de manera clara, estructurada y detallada el proyecto desarrollado.
+
+La publicación deberá tener un carácter técnico y académico, de manera que permita a otros profesionales o estudiantes de Ciencia de Datos comprender el problema, la metodología utilizada, las decisiones tomadas, los resultados obtenidos y la forma de reproducir la solución.
+
+El artículo deberá mostrar explícitamente cómo se abordó cada una de las etapas de MLOps. No será suficiente mencionar las etapas; se deberá explicar cómo fueron aplicadas y presentar evidencias de su implementación.
+
+* 6. Entregables
+El estudiante deberá proporcionar los siguientes elementos:
+
+- Enlace al repositorio del proyecto en GitHub.
+- Enlace al artículo publicado en Medium, accesible para su evaluación.
+- Archivos de configuración de Docker incluidos en el repositorio.
+- Documentación necesaria para reproducir el proyecto.
+- Evidencias de la aplicación de las etapas de MLOps.
+- Evidencias del funcionamiento del modelo desplegado.

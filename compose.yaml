@@ -1,0 +1,52 @@
+# MLflow (experimentos + registro de modelos) + API de inferencia + trabajos del pipeline.
+# Uso rapido:  docker compose up -d mlflow api   |   make docker-pipeline
+x-app: &app
+  build: .
+  image: ecobici-mlops:latest
+  environment:
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    MLFLOW_DISABLE_AGENT_HINT: "1"
+    SIM_DIR: /app/data/simulation_docker  # estado propio, ligado al MLflow de este compose
+  volumes:
+    - ./data:/app/data
+    - ./reports:/app/reports
+  depends_on:
+    mlflow:
+      condition: service_healthy
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
+      --allowed-hosts "*"
+    ports:
+      - "5001:5000"  # 5000 lo usa AirPlay en macOS
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *app
+    command: ["uvicorn", "core.serving:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/salud"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # Trabajo puntual: docker compose run --rm app python -m core.warehouse
+  app:
+    <<: *app
+    profiles: ["jobs"]
+
+volumes:
+  mlflow-data:
