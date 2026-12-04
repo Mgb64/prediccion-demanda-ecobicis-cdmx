@@ -87,7 +87,8 @@ def main() -> None:
         ["wape", "base_media_4sem_wape", "base_semana_ant_wape", "mae", "rmse", "sesgo_pct",
          "wape_ciudad_hora", "wape_hora_pico", "wape_top50_estaciones", "cobertura_demanda"]
     ].mean()  # fmt: skip
-    prom = ev_t[ev_t["decision"] == "promovido"]
+    ev_r = ev_t[ev_t["razon"] != "arranque"]  # sin el entrenamiento inicial
+    prom = ev_r[ev_r["decision"] == "promovido"]
     txt = [
         "# Resumen de la simulacion\n",
         (
@@ -108,8 +109,8 @@ def main() -> None:
         f"| WAPE top-50 estaciones | {media['wape_top50_estaciones']:.3f} |",
         f"| Cobertura de demanda (estaciones activas) | {media['cobertura_demanda']:.1%} |",
         (
-            f"\nReentrenamientos: {len(ev_t)} (promovidos {len(prom)}, "
-            f"rechazados {len(ev_t) - len(prom)}).\n"
+            f"\nEntrenamiento inicial + {len(ev_r)} reentrenamientos "
+            f"(promovidos {len(prom)}, rechazados {len(ev_r) - len(prom)}).\n"
         ),
         "| Fecha | Razon | Decision | WAPE retador | WAPE campeon | Baseline 4 sem |",
         "|---|---|---|---|---|---|",

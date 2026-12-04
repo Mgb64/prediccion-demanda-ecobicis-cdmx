@@ -17,7 +17,7 @@ Periodo evaluado: 2025-11-02 a 2026-10-31 (364 dias).
 | WAPE top-50 estaciones | 0.359 |
 | Cobertura de demanda (estaciones activas) | 100.0% |
 
-Reentrenamientos: 14 (promovidos 6, rechazados 8).
+Entrenamiento inicial + 13 reentrenamientos (promovidos 5, rechazados 8).
 
 | Fecha | Razon | Decision | WAPE retador | WAPE campeon | Baseline 4 sem |
 |---|---|---|---|---|---|
