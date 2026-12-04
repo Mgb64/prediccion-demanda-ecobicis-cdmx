@@ -87,6 +87,12 @@ simulate:
 report:
 	$(PYTHON_INTERPRETER) -m core.plots
 
+## Interactive map of the simulation: builds dashboard/data and serves http://localhost:8765
+.PHONY: dashboard
+dashboard:
+	$(PYTHON_INTERPRETER) -m core.stations
+	$(PYTHON_INTERPRETER) -m core.dashboard --servir
+
 ## Serve the champion model locally (http://localhost:8000/docs)
 .PHONY: serve
 serve:

@@ -194,3 +194,6 @@ cython_debug/
 .pypirc
 # MLflow local / salidas de simulacion ya cubiertas por /data/*
 mlruns/
+
+# Datos generados del tablero (se regeneran con `make dashboard`)
+/dashboard/data/
