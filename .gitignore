@@ -197,3 +197,6 @@ mlruns/
 
 # Datos generados del tablero (se regeneran con `make dashboard`)
 /dashboard/data/
+
+# HTML generado para pegar en Medium (pesa ~3 MB por las imagenes incrustadas)
+/docs/articulo/articulo_medium.html

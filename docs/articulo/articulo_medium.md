@@ -67,11 +67,9 @@ def test_features_no_usan_el_futuro():
     d, clima = _demanda_sintetica()
     dia = pd.Timestamp("2026-02-05")
     base = construir_features(d, clima, dia, dia)
-
     futuro = d.copy()
     futuro.loc[futuro["hora"] >= dia, "retiros"] += 1000
     alterado = construir_features(futuro, clima, dia, dia)
-
     pd.testing.assert_frame_equal(base[COLS], alterado[COLS])
 ```
 
