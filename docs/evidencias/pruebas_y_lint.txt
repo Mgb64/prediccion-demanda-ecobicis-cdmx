@@ -1,0 +1,8 @@
+$ uv run pytest -q
+......                                                                   [100%]
+6 passed in 0.35s
+
+$ ruff check core tests
+All checks passed!
+$ ruff format --check core tests
+17 files already formatted

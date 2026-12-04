@@ -1,0 +1,6 @@
+# Corrida local vs. corrida limpia en Docker
+- Archivos fuente: 50 de 50 con sha256 identico.
+- Dias evaluados: 365 filas de metricas en ambas corridas.
+- Eventos de entrenamiento: 14 y 14; mismas fechas, razones y decisiones (promovido/rechazado).
+- Maxima diferencia absoluta en metricas diarias: 4.4e-16 (ruido de punto flotante).
+- WAPE medio del modelo: 0.4844 en ambas.

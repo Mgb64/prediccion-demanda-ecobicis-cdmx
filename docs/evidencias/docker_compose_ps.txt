@@ -1,0 +1,4 @@
+NAME                         IMAGE                           STATUS                    PORTS
+ecobici-limpio-api-1         ecobici-mlops:latest            Up 24 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+ecobici-limpio-dashboard-1   ecobici-mlops:latest            Up 21 seconds             0.0.0.0:8765->8765/tcp, [::]:8765->8765/tcp
+ecobici-limpio-mlflow-1      ghcr.io/mlflow/mlflow:v3.18.0   Up 32 minutes (healthy)   0.0.0.0:5001->5000/tcp, [::]:5001->5000/tcp

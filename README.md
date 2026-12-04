@@ -43,8 +43,9 @@ Requisitos: Docker, o Python 3.12 + [uv](https://docs.astral.sh/uv/).
 
 ```bash
 docker compose build
-make docker-pipeline            # descarga → clima → warehouse → simulación → reporte (~6 GB, ~30 min)
+make docker-pipeline            # descarga → clima → warehouse → simulación → reporte (~4.4 GB de descarga)
 docker compose up -d mlflow api # MLflow en :5001, API en :8000
+docker compose --profile dashboard up -d dashboard  # tablero en :8765
 ```
 
 - MLflow UI: <http://localhost:5001> · API (Swagger): <http://localhost:8000/docs>
@@ -71,6 +72,38 @@ Ejemplo de consulta a la API (demanda esperada de las 3 estaciones más activas 
 curl -X POST localhost:8000/predecir -H 'content-type: application/json' \
      -d '{"fecha": "2026-10-31", "top": 3}'
 ```
+
+## Tablero interactivo: ver al modelo en acción
+
+```bash
+make dashboard      # genera dashboard/data/ y abre http://localhost:8765
+```
+
+Mapa oscuro de la CDMX con las 677 estaciones ECOBICI. Un reproductor recorre la simulación
+hora por hora (1 h/s hasta 4 días/s) y se puede saltar a cualquier instante con la línea de tiempo.
+
+- **Mapa**: demanda *predicha*, *real* o el *error* (rosa = el modelo sobreestima, azul = subestima).
+  Al pasar el cursor se ve la estación; al hacer clic, su día completo real vs modelo.
+- **Panel del modelo**: versión en producción (cambia sola al promoverse un reentreno), error del día
+  frente al baseline, y PSI de drift contra el umbral de alerta.
+- **Momentos clave** (menú izquierdo y marcadores en la línea de tiempo): reentrenos promovidos y
+  rechazados, episodios de drift y los días más difíciles (Navidad, Año Nuevo, Viernes Santo…).
+  Al llegar a uno aparece un aviso con la decisión y sus números.
+- La franja de colores bajo la línea de tiempo marca qué versión del modelo estuvo en servicio.
+
+Atajos: espacio = play/pausa, ← → = ±1 hora, Shift+← → = ±1 día.
+Las ubicaciones salen del feed GBFS oficial de ECOBICI (`core/stations.py`): es una foto actual,
+así que 5 de las 682 estaciones de los datos (≈0 % de la demanda) no se dibujan. El mapa base
+(CARTO / OpenStreetMap) requiere conexión a internet.
+
+![Tablero](reports/figures/dashboard_error.png)
+
+## Artículo y evidencias
+
+- **Artículo en Medium:** <ENLACE-AL-ARTICULO> (borrador completo en `docs/articulo/articulo_medium.md`).
+- **Evidencias** de cada etapa de MLOps, del modelo desplegado y de la prueba de reproducibilidad
+  desde cero: [`docs/evidencias.md`](docs/evidencias.md).
+- **CI:** `.github/workflows/ci.yml` corre lint, pruebas y el build de la imagen en cada push.
 
 ## Etapas de MLOps y dónde está la evidencia
 
@@ -104,8 +137,9 @@ la **media de las 4 semanas previas a la misma hora** y la **semana anterior**.
 | WAPE horas pico | 0.492 | | |
 | Sesgo | +1.2 % | | |
 
-El modelo mejora 9.6 % al mejor baseline y 23.4 % al de la semana anterior. Hubo 14
-reentrenamientos (6 promovidos, 8 rechazados); detalle en `reports/resumen_simulacion.md`.
+El modelo mejora 9.6 % al mejor baseline y 23.4 % al de la semana anterior, y le gana al
+baseline de 4 semanas en 347 de 364 días. Tras el entrenamiento inicial hubo 13 reentrenamientos
+(5 promovidos, 8 rechazados); detalle en `reports/resumen_simulacion.md`.
 
 ![WAPE en el tiempo](reports/figures/wape_en_el_tiempo.png)
 
@@ -133,7 +167,7 @@ Los viajes mensuales se descargan con `core/dataset.py` a partir de `data/raw_ma
 reporta: no limpia ni transforma. `data/raw/` está en `.gitignore`.
 
 ```bash
-uv run python -m core.dataset                         # todo el manifiesto (~6 GB)
+uv run python -m core.dataset                         # todo el manifiesto (~4.4 GB de CSV)
 uv run python -m core.dataset --desde 2024-01 --hasta 2024-06
 uv run python -m core.dataset --forzar                # volver a descargar
 ```
@@ -171,8 +205,11 @@ core/
   monitoring.py   PSI
   simulation.py   reloj simulado: evaluar → drift → reentrenar → predecir
   serving.py      API FastAPI
+  stations.py     coordenadas de estaciones (GBFS)
+  dashboard.py    datos del tablero interactivo (+ servidor)
   plots.py        figuras y resumen
 data/             raw · external · warehouse · simulation · mlflow   (ignorado por git)
 tests/            métricas, PSI, anti-fuga, utilidades
+dashboard/       index.html (MapLibre) + data/ generada
 Dockerfile · compose.yaml · Makefile · pyproject.toml / uv.lock
 ```

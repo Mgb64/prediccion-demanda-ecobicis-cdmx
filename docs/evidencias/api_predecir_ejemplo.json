@@ -1,0 +1,30 @@
+{
+    "fecha": "2026-10-31",
+    "version_modelo": "9",
+    "n_filas": 72,
+    "demanda_total_esperada": 833.9,
+    "predicciones": [
+        {
+            "estacion": "194",
+            "hora": "2026-10-31T00:00:00",
+            "retiros_esperados": 0.323
+        },
+        {
+            "estacion": "27",
+            "hora": "2026-10-31T00:00:00",
+            "retiros_esperados": 1.232
+        },
+        {
+            "estacion": "43",
+            "hora": "2026-10-31T00:00:00",
+            "retiros_esperados": 2.635
+        },
+        {
+            "estacion": "194",
+            "hora": "2026-10-31T01:00:00",
+            "retiros_esperados": 0.004
+        },
+        {
+            "estacion": "27",
+            "hora": "2026-10-31T01:00:00",
+            "retiros_esperados": 0.004

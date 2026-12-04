@@ -1,0 +1,33 @@
+# Prueba de reproducibilidad desde cero (carpeta limpia, sin datos ni entorno)
+Comando: make docker-pipeline  (docker compose run --rm app: dataset -> weather -> warehouse -> simulation -> plots)
+
+inicio build: 21:57:58
+fin build  : 21:59:02
+EXIT=0
+fin pipeline: 22:30:46
+
+Descargados: 50
+Omitidos (ya existian completos): 0
+Fallidos: 0
+Duplicados sospechosos (no guardados): 0
+2026-12-04 05:25:04.956 +00:00 | INFO     | __main__:main:185 - gold: 13,745,260 filas, 719 estaciones, 2022-08-31 07:00:00 .. 2026-10-31 23:00:00 -> /app/data/warehouse/gold/demanda_hora.parquet
+
+Eventos de entrenamiento:
+reentrenamiento: {'razon': 'arranque', 'version': '1', 'wape_retador': 0.4394, 'wape_campeon': None, 'baseline_4sem': 0.4571, 'decision': 'promovido'}
+reentrenamiento: {'razon': 'calendario', 'version': '2', 'wape_retador': 0.4297, 'wape_campeon': 0.4363, 'baseline_4sem': 0.4579, 'decision': 'promovido'}
+reentrenamiento: {'razon': 'drift (PSI max 0.34)', 'version': '3', 'wape_retador': 0.7064, 'wape_campeon': 0.7285, 'baseline_4sem': 1.0427, 'decision': 'promovido'}
+reentrenamiento: {'razon': 'drift (PSI max 0.97)', 'version': '4', 'wape_retador': 0.5836, 'wape_campeon': 0.6327, 'baseline_4sem': 0.85, 'decision': 'promovido'}
+reentrenamiento: {'razon': 'calendario', 'version': '5', 'wape_retador': 0.4503, 'wape_campeon': 0.442, 'baseline_4sem': 0.5145, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'degradacion (habilidad 7d -0.002 < 0.0)', 'version': '6', 'wape_retador': 0.4116, 'wape_campeon': 0.4217, 'baseline_4sem': 0.424, 'decision': 'promovido'}
+reentrenamiento: {'razon': 'calendario', 'version': '7', 'wape_retador': 0.4656, 'wape_campeon': 0.47, 'baseline_4sem': 0.5586, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'calendario', 'version': '8', 'wape_retador': 0.4308, 'wape_campeon': 0.4222, 'baseline_4sem': 0.447, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'calendario', 'version': '9', 'wape_retador': 0.4474, 'wape_campeon': 0.4633, 'baseline_4sem': 0.4785, 'decision': 'promovido'}
+reentrenamiento: {'razon': 'calendario', 'version': '10', 'wape_retador': 0.5258, 'wape_campeon': 0.5221, 'baseline_4sem': 0.562, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'calendario', 'version': '11', 'wape_retador': 0.4736, 'wape_campeon': 0.4741, 'baseline_4sem': 0.511, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'calendario', 'version': '12', 'wape_retador': 0.4688, 'wape_campeon': 0.4677, 'baseline_4sem': 0.4938, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'calendario', 'version': '13', 'wape_retador': 0.4725, 'wape_campeon': 0.47, 'baseline_4sem': 0.5006, 'decision': 'rechazado'}
+reentrenamiento: {'razon': 'calendario', 'version': '14', 'wape_retador': 0.4907, 'wape_campeon': 0.4903, 'baseline_4sem': 0.5228, 'decision': 'rechazado'}
+imagen OK: lightgbm 4.7.0 | mlflow 3.18.0
+
+Build de la imagen SIN cache (docker compose build --no-cache): 71 s
+Pruebas dentro de la imagen: el Dockerfile copia solo core/; pytest corre en local y en CI.
