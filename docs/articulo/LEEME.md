@@ -3,7 +3,7 @@
 El texto está en `articulo_medium.md`; las imágenes, en `figuras/`.
 
 ## Antes de publicar
-1. Reemplaza `<URL-DEL-REPOSITORIO>` (aparece 2 veces) por el enlace de GitHub.
+1. El enlace del repositorio ya está en el texto. **El repo es privado: hazlo público antes de publicar** (`gh repo edit --visibility public --accept-visibility-change-consequences`), o los lectores no podrán abrirlo.
 2. El resultado de la prueba desde cero ya está incluido (sección 10); las cifras salen de `docs/evidencias/`.
 3. Medium **no soporta tablas ni Mermaid**: por eso el artículo usa listas e imágenes.
 

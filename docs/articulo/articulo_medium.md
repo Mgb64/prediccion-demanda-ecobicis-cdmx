@@ -2,7 +2,7 @@
 
 *Cómo convertí un notebook de predicción en un sistema reproducible: 70 millones de viajes, un warehouse en Parquet, MLflow, reentrenamiento automático con detección de drift, una API en Docker y un tablero para ver al modelo trabajar.*
 
-**Código:** <URL-DEL-REPOSITORIO>  ·  **Autor:** Manuel Eduardo Gortarez Blanco  ·  Proyecto final de *Ciencia de Datos y sus Metodologías* (MCD)
+**Código:** https://github.com/Mgb64/prediccion-demanda-ecobicis-cdmx  ·  **Autor:** Manuel Eduardo Gortarez Blanco  ·  Proyecto final de *Ciencia de Datos y sus Metodologías* (MCD)
 
 ---
 
@@ -213,7 +213,7 @@ El tablero cambia la conversación: en vez de “el WAPE fue 0.48”, se ve **d�
 ## Reproduce el proyecto
 
 ```bash
-git clone <URL-DEL-REPOSITORIO> && cd prediccion_demanda_ecobicis_cdmx
+git clone https://github.com/Mgb64/prediccion-demanda-ecobicis-cdmx && cd prediccion_demanda_ecobicis_cdmx
 docker compose build
 make docker-pipeline            # ~4.4 GB de descarga
 docker compose up -d mlflow api # MLflow :5001, API :8000

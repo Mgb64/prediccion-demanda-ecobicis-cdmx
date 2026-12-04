@@ -1,5 +1,7 @@
 # Pronóstico de demanda de ECOBICI (CDMX) con MLOps
 
+[![CI](https://github.com/Mgb64/prediccion-demanda-ecobicis-cdmx/actions/workflows/ci.yml/badge.svg)](https://github.com/Mgb64/prediccion-demanda-ecobicis-cdmx/actions/workflows/ci.yml)
+
 Pronóstico de **retiros por estación y hora para el día siguiente**, operado como en producción:
 un reloj simulado avanza día a día; cada día se evalúa la predicción anterior, se mide drift,
 se decide si reentrenar y se promueve un modelo nuevo solo si mejora.
