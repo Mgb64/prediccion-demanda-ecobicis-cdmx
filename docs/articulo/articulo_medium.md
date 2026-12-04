@@ -14,7 +14,7 @@ Este documento describe los datos, las decisiones de diseño, cada etapa de MLOp
 
 ## 1. Problema
 
-En un sistema de bicicletas compartidas, la disponibilidad por estación depende de la demanda esperada. Un pronóstico de retiros por estación y hora puede usarse para planear la reubicación de bicicletas.
+En un sistema de bicicletas compartidas, la disponibilidad por estación depende de la demanda esperada. El pronóstico de retiros por estación y hora es el insumo para planear la reubicación de bicicletas.
 
 El objetivo técnico es predecir, a las 00:00 de cada día, los retiros de cada estación en cada una de las 24 horas siguientes. El objetivo de MLOps es mantener ese pronóstico en operación: evaluarlo contra la realidad, detectar cambios en los datos, reentrenar con criterios definidos y desplegar el modelo vigente.
 
@@ -36,9 +36,9 @@ La validación detectó los siguientes problemas en los datos de origen:
 - Los encabezados y formatos varían entre meses: nombre de la columna de fecha de arribo, uso de comillas y presencia de fracciones de segundo.
 - Algunas estaciones tienen código doble (por ejemplo `107-108`). Se conservan como una sola estación.
 
-## 3. Alcance: simulación del tiempo
+## 3. Simulación del tiempo
 
-Se consideró implementar captura de cambios (CDC) con Postgres, Debezium y Kafka. Se descartó porque corresponde a ingeniería de datos y no a las etapas de MLOps que se evalúan en este proyecto. En su lugar se asume que el warehouse en Parquet ya existe y se simula el paso del tiempo sobre él: el reloj avanza un día por iteración y en cada iteración el sistema solo puede leer datos anteriores a ese momento.
+El warehouse en Parquet se toma como la fuente de datos existente y sobre él se simula el paso del tiempo: un reloj avanza un día por iteración y en cada iteración el sistema solo lee datos anteriores a ese momento.
 
 ## 4. Warehouse en Parquet
 
@@ -81,7 +81,7 @@ El clima del día objetivo es el observado, no un pronóstico. Equivale a un pro
 
 El modelo es un LightGBM con objetivo Poisson. Se entrena con una ventana móvil de 120 días y se valida con los 7 días más recientes, que no se usan para entrenar.
 
-La métrica principal es WAPE: la suma de los errores absolutos dividida entre la demanda total. Se eligió porque no se indefine cuando la demanda es cero, a diferencia de MAPE, y se interpreta como la proporción de la demanda pronosticada incorrectamente. También se reportan MAE, RMSE, sesgo, desviancia de Poisson, WAPE de la ciudad por hora, WAPE de las horas pico (7–9 y 17–20 h) y WAPE de las 50 estaciones con más demanda.
+La métrica principal es WAPE: la suma de los errores absolutos dividida entre la demanda total. No se indefine cuando la demanda es cero y se interpreta como la proporción de la demanda pronosticada incorrectamente. También se reportan MAE, RMSE, sesgo, desviancia de Poisson, WAPE de la ciudad por hora, WAPE de las horas pico (7–9 y 17–20 h) y WAPE de las 50 estaciones con más demanda.
 
 Se comparan dos baselines:
 
@@ -115,7 +115,7 @@ Al cierre de cada día simulado el sistema ejecuta estos pasos:
 - **Degradación:** la habilidad de los últimos 7 días, definida como 1 − WAPE(modelo) / WAPE(baseline de 4 semanas), es menor que cero.
 - **Drift:** el PSI máximo de las variables de demanda (rezagos y totales) supera 0.25.
 
-La primera versión del criterio de degradación comparaba el error absoluto de la última semana contra el de validación. En una prueba disparó un reentrenamiento el 16 de septiembre, día feriado en el que el error aumentó tanto en el modelo como en los baselines; el retador fue rechazado. Se sustituyó por el criterio relativo al baseline descrito arriba.
+El criterio de degradación es relativo al baseline para que los días en que el error sube en todos los métodos (por ejemplo, feriados) no disparen reentrenamientos.
 
 El PSI de las variables de clima se registra pero no dispara reentrenamientos, porque aumenta de forma sistemática con el cambio de estación.
 
@@ -216,8 +216,8 @@ Promedio diario sobre 364 días (2025-11-02 a 2026-10-31):
 - Se hizo una sola ejecución de la simulación, sin repetir con otras ventanas ni semillas.
 - El retador se entrena sin los 7 días de validación y no se reajusta con ellos tras ser promovido.
 - Las coordenadas de las estaciones provienen de una foto actual del sistema. Estaciones retiradas o movidas desde 2022 pueden aparecer mal ubicadas, y 5 de las 682 estaciones de los datos no tienen coordenadas.
-- No hay CDC real: la simulación opera sobre un warehouse que se asume existente.
-- El gold se recalcula completo; en un sistema real sería incremental.
+- La simulación opera sobre un warehouse en Parquet existente; no incluye ingesta en tiempo real.
+- La capa gold se recalcula completa en cada construcción.
 - Los datos de 2024-05 están incompletos y los de 2022-09 tienen horas ilegibles.
 
 ## 14. Reproducción
