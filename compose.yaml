@@ -10,6 +10,7 @@ x-app: &app
   volumes:
     - ./data:/app/data
     - ./reports:/app/reports
+    - ./dashboard:/app/dashboard
   depends_on:
     mlflow:
       condition: service_healthy
@@ -42,6 +43,13 @@ services:
       interval: 10s
       timeout: 5s
       retries: 6
+
+  dashboard:
+    <<: *app
+    command: ["python", "-m", "core.dashboard", "--servir", "--host", "0.0.0.0"]
+    ports:
+      - "8765:8765"
+    profiles: ["dashboard"]
 
   # Trabajo puntual: docker compose run --rm app python -m core.warehouse
   app:
